@@ -1,47 +1,51 @@
 # GlassUI for Android
 
-This is a native Android companion project for the GlassUI web preview. It is designed to bring the glass look onto a phone's **home screen** and provide a selectable live wallpaper.
+GlassUI for Android is an experimental launcher and live wallpaper project inspired by the GlassUI web design. It lets you try a glass-style home screen and wallpaper on an Android device.
 
-## What this Android version does
+## What it does
 
-- Can be selected as the device's default Home app.
-- Shows real installed apps and opens them when tapped.
-- Offers glass tint and opacity settings.
-- Lets you adjust wallpaper blur behind the launcher on Android 12 and newer; older versions keep the translucent glass styling.
-- Provides a soft gradient live wallpaper that follows the selected tint.
-- Opens Android's wallpaper picker so the user can choose where the wallpaper is applied, when their phone supports those choices.
-- Adjusts the app grid to different screen widths.
+- Provides a launcher you can select as your phone’s Home app.
+- Shows installed apps so you can open them from the launcher.
+- Includes options for adjusting the launcher’s glass appearance.
+- Provides a live wallpaper with a matching color tint.
 
-## Important device limits
+## Important Android limits
 
-This is not an Android system lock-screen replacement. A regular app cannot restyle the secure lock-screen controls or the system UI across other apps. Android and phone makers decide whether a selected live wallpaper can also appear on the lock screen. On some phones, the live wallpaper may only be available on the Home screen.
+This app does **not** replace or restyle Android’s secure lock screen, notification shade, or system controls. Android and phone manufacturers control those parts of the interface.
 
-The phone's standard launcher can be restored at any time in Android Settings under **Apps → Default apps → Home app** (the wording can vary by phone).
+You can choose where a live wallpaper appears only if your phone’s wallpaper picker offers that choice. Lock-screen wallpaper support varies by device.
 
-## Build with Android Studio
+## Try the APK
 
-1. Install Android Studio and let its setup install the Android SDK.
-2. Open this `GlassUI-Android` project folder in Android Studio.
-3. Let Gradle sync finish and allow Android Studio to download the required build components. The project uses Java 17, Android Gradle Plugin 8.13.2, Gradle 8.13, and Android SDK 36.
-4. To make a test APK, choose **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
-5. Android Studio shows the APK location after the build finishes.
+1. Open the project’s **Releases** page on GitHub.
+2. Download the APK attached to the release.
+3. Open the downloaded APK on your Android phone and follow the installation prompts. Your phone may ask you to allow installs from the app you used to open the file.
+4. Open GlassUI and follow its setup prompts.
+5. To try the launcher, select GlassUI when Android asks which Home app to use.
+6. To try the wallpaper, open the wallpaper option in GlassUI and follow Android’s wallpaper picker.
 
-## Set it up on a phone
+To switch back to your usual launcher, change the default Home app in Android Settings. The setting’s name and location vary by phone.
 
-1. Install the APK on an Android test device.
-2. Press the phone's Home button and choose **GlassUI** as the Home app. Choose **Always** if you want to keep it as the default; choose **Just once** to preview it.
-3. In GlassUI, tap **Set live wallpaper** and confirm in Android's wallpaper preview.
-4. Use the gear button to choose a glass tint or adjust glass opacity.
+## Build it with Android Studio
 
-## Add to the existing repository
+1. Download or clone this repository.
+2. In Android Studio, choose **Open** and select the `GlassUI-Android` folder—the one containing `settings.gradle`.
+3. Let Gradle sync finish.
+4. Choose **Build → Generate App Bundles or APKs → Generate APKs**.
+5. When the build finishes, use **locate** in the notification to find the APK.
 
-Copy this project into a new `android/` folder at the root of the existing `glassui` repository. Keep the existing website files in place; they remain the web preview. Build and test the Android project separately from GitHub Pages.
+The debug APK is usually saved at:
+
+`app/build/outputs/apk/debug/app-debug.apk`
+
+The first build may need an internet connection to download Android build components.
 
 ## Project structure
 
-```text
-app/src/main/AndroidManifest.xml
-app/src/main/java/app/glassui/nativeapp/MainActivity.java
-app/src/main/java/app/glassui/nativeapp/GlassWallpaperService.java
-app/src/main/res/xml/glass_wallpaper.xml
-```
+- `app/` — Android app source code and resources
+- `gradle/` — Gradle wrapper files
+- `build.gradle` and `settings.gradle` — project build settings
+
+## Status
+
+This is an early project. Appearance and behavior may vary across Android versions, launchers, and phone manufacturers. The APK attached to a release should be treated as a test build unless the release specifically says it is a signed production build.
